@@ -2,3 +2,41 @@ provider "aws" {
   region = "us-east-2"
   profile = "terraform-ci"
 }
+
+resource "aws_vpc" "development-vpc" {
+  cidr_block = "10.0.0.0/16"
+  tags = {
+    Name = "development"
+  }
+}
+
+resource "aws_subnet" "dev-subnet-1" {
+  vpc_id = aws_vpc.development-vpc.id
+  cidr_block = "10.0.10.0/24"
+  availability_zone = "us-east-2a"
+  tags = {
+    Name = "dev-subnet-1"
+  }
+}
+
+resource "aws_subnet" "dev-subnet-2" {
+  vpc_id = aws_vpc.development-vpc.id
+  cidr_block = "10.0.20.0/24"
+  availability_zone = "us-east-2b"
+  tags = {
+    Name = "dev-subnet-2"
+  }
+}
+
+# data: used to query existing resources in AWS
+# This example queries the default VPC in the specified AWS region
+data "aws_vpc" "default" {
+  default = true
+}
+
+#calling a resource from a query
+resource "aws_ec2_tag" "default_vpc_name" {
+  resource_id = data.aws_vpc.default.id
+  key   = "Name"
+  value = "default"
+}
