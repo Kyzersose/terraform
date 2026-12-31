@@ -3,8 +3,17 @@ provider "aws" {
   profile = "terraform-ci"
 }
 
+#Apparently you can't set the value directly. You can name it in a terraform.tfvars file
+variable "vpc_cidr_block" {
+  description = "The CIDR block for the VPCß"
+}
+
+variable "dev_subnet_1_cidr_block" {
+  description = "The CIDR block for the first development subnet"
+}
+
 resource "aws_vpc" "development-vpc" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = var.vpc_cidr_block
   tags = {
     Name = "development"
   }
@@ -12,7 +21,7 @@ resource "aws_vpc" "development-vpc" {
 
 resource "aws_subnet" "dev-subnet-1" {
   vpc_id = aws_vpc.development-vpc.id
-  cidr_block = "10.0.10.0/24"
+  cidr_block = var.dev_subnet_1_cidr_block
   availability_zone = "us-east-2a"
   tags = {
     Name = "dev-subnet-1"
