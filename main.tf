@@ -40,3 +40,13 @@ resource "aws_ec2_tag" "default_vpc_name" {
   key   = "Name"
   value = "default"
 }
+
+# Show outputs after running an apply
+output "dev-vpc-id" {
+  value = aws_vpc.development-vpc.id
+}
+
+#You can only show one output value. You can't add multiple vaules to an output block
+output "dev-subnet-1-id" {
+  value = aws_subnet.dev-subnet-1.id
+}
